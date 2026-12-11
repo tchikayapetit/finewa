@@ -32,8 +32,16 @@ export function StockByCategoryChart({ items, categories }: StockByCategoryChart
         <XAxis type="number" tick={{ fontSize: 12 }} />
         <YAxis type="category" dataKey="name" width={120} tick={{ fontSize: 12 }} />
         <Tooltip formatter={(value: number) => [value, "Items"]} />
-        <Bar dataKey="count" radius={[0, 4, 4, 0]} cursor="pointer"
-          onClick={(d: any) => navigate({ to: "/app/catalog", search: { category: d.id } as any })}>
+        <Bar
+          dataKey="count"
+          radius={[0, 4, 4, 0]}
+          cursor="pointer"
+          onClick={(d) => {
+            if (d && typeof d === "object" && "id" in d && typeof d.id === "string") {
+              navigate({ to: "/app/catalog", search: { category: d.id } });
+            }
+          }}
+        >
           {data.map((_, i) => (
             <Cell key={i} className="fill-primary" />
           ))}
